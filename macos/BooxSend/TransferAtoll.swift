@@ -69,8 +69,10 @@ final class AtollConnection: TransferActivity {
     }
 
     static func makeIfRunning() -> TransferActivity? {
-        guard let id = Bundle.main.bundleIdentifier,
-              !NSRunningApplication.runningApplications(withBundleIdentifier: "com.Ebullioscopic.Atoll").isEmpty
+        guard let id = Bundle.main.bundleIdentifier else { return nil }
+        let host = "com.Ebullioscopic.Atoll"
+        let hosts = id.hasSuffix(".Dev") ? [host, host + ".dev"] : [host]
+        guard hosts.contains(where: { !NSRunningApplication.runningApplications(withBundleIdentifier: $0).isEmpty })
         else { return nil }
         return AtollConnection(bundleID: id)
     }
