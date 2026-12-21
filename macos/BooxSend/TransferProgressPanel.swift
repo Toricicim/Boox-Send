@@ -22,7 +22,7 @@ final class TransferProgressPanel {
     var retry: (() -> Void)?
 
     func update(_ progress: TransferProgress, present: Bool = true) {
-        if progress.isActive && !model.progress.isActive {
+        if progress.isActive && (!model.progress.isActive || model.progress.origin != progress.origin) {
             dismissed = false
             manuallyShown = false
         }

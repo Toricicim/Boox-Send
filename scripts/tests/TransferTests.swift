@@ -110,7 +110,7 @@ struct TransferTests {
         peer.failResultOnceFor = "two.pdf"
         let worker = coordinator(store, peer)
         peer.duringChunk = {
-            _ = try! store.enqueue(urls: [third])
+            _ = try! store.enqueue(urls: [third], origin: .share)
             worker.processQueue()
             worker.processQueue(retryFailed: true)
         }
@@ -124,6 +124,9 @@ struct TransferTests {
         expect(states.last?.phase == .done && states.last?.remainingFiles == 0, "Done and counts must match verified completion")
         expect(states.contains { $0.phase == .retrying }, "Reconnect progress missing")
         expect(states.filter { $0.phase != .done }.allSatisfy { $0.fraction < 1 }, "100% must require receiver verification")
+        expect(states.first?.origin == .quickAction, "Original Finder job should use the panel")
+        expect(states.contains { $0.phase == .sending && $0.origin == .share }, "New share job lost its origin")
+        expect(states.last?.origin == .share, "Final share verification must stay in the notch")
         expect(states.last?.totalBytes == 120_000, "Progress must cover the whole queue, including new jobs")
         print("PASS: automatic reconnect, stable IDs, confirmed-file resume, enqueue while sending, progress and cleanup")
 
@@ -146,13 +149,15 @@ struct TransferTests {
         print("PASS: failed-job isolation, no infinite retry, explicit Retry")
 
         let offsetStore = SharedQueue(root: root.appendingPathComponent("offset"))
-        _ = try offsetStore.enqueue(urls: [one])
+        _ = try offsetStore.enqueue(urls: [one], origin: .share)
         let offsetPeer = Peer()
         offsetPeer.invalidOffset = true
         let invalid = drain(coordinator(offsetStore, offsetPeer))
         expect(invalid.last?.phase == .failed && offsetPeer.committed.isEmpty, "Invalid resume offset must never be committed")
         expect(offsetPeer.connections == 1, "Protocol errors must not retry")
-        print("PASS: resume offset validation")
+        expect(invalid.last?.origin == .share, "Failure should preserve the Share origin")
+        expect(try offsetStore.jobs().first?.origin == .share, "Retry must retain the original presentation")
+        print("PASS: resume offset validation and queue origin persistence")
 
         let emptyStore = SharedQueue(root: root.appendingPathComponent("empty"))
         _ = try emptyStore.enqueue(urls: [source("empty.txt", Data())])

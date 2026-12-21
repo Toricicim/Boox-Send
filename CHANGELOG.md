@@ -8,8 +8,9 @@ Versioning where practical.
 - Ship an app-only Mac archive for Atoll users and link to the Android receiver
   from Mac settings. Keep the original package for Quick Action installations.
 - Add a file-only macOS Share extension alongside the Finder Quick Action.
-- Show optional Atoll live activities for Bluetooth transfers. Keep the regular
-  progress panel available for failures, manual inspection and offline use.
+- Show optional Atoll live activities for Share jobs. Keep the transfer window
+  manual in this mode, even after a disconnect. Quick Action jobs still open
+  the regular window. Preserve this choice across retries and mixed queues.
 - Add isolated preview and device-test builds and regression tests for file
   selection, live activity privacy, progress and fallback behavior.
 

@@ -55,7 +55,7 @@ final class PreviewApp: NSObject, NSApplicationDelegate {
 
     func application(_ sender: NSApplication, openFiles filenames: [String]) {
         do {
-            _ = try store.enqueue(urls: filenames.map { URL(fileURLWithPath: $0) })
+            _ = try store.enqueue(urls: filenames.map { URL(fileURLWithPath: $0) }, origin: .share)
             sender.reply(toOpenOrPrint: .success)
             if ready { start() }
         } catch {

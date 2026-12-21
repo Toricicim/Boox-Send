@@ -11,6 +11,7 @@ struct TransferProgress: Equatable {
     var remainingFiles = 0
     var failedFiles = 0
     var detail = ""
+    var origin: TransferOrigin = .quickAction
 
     var fraction: Double {
         if phase == .done { return 1 }

@@ -2,8 +2,8 @@
 
 ## App-only installation for Atoll · development build
 
-Already paired? Update the Mac app and enable **BOOX → Settings → Show transfer
-progress in Atoll**. Keep your existing receiver, pairing, setup code and folder.
+Already paired? Update the Mac app and enable **BOOX → Settings → Show Share menu
+transfers in Atoll**. Keep your existing receiver, pairing, setup code and folder.
 
 For a first installation, pair the devices as in step 1 below. Open
 `BOOX-Send-<version>-macOS-Atoll.zip`, drag `BOOX Send.app` to Applications

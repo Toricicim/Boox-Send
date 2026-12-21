@@ -19,17 +19,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var settingsWindow: NSWindow?
     private var idleQuitWorkItem: DispatchWorkItem?
     private let progressPanel = TransferProgressPanel()
-    private lazy var presentation = TransferPresentation(connect: {
-        guard UserDefaults.standard.bool(forKey: AtollConnection.preference) else { return nil }
-        return AtollConnection.makeIfRunning()
-    }, display: { [weak self] in self?.progressPanel.update($0, present: $1) })
+    private lazy var presentation = TransferPresentation(
+        useAtoll: { UserDefaults.standard.bool(forKey: AtollConnection.preference) },
+        connect: { AtollConnection.makeIfRunning() },
+        display: { [weak self] in self?.progressPanel.update($0, present: $1) }
+    )
     private var transferProgress = TransferProgress()
     private let logger = Logger(subsystem: "com.aliumutaltas.BooxSend", category: "lifecycle")
 
     func application(_ sender: NSApplication, openFiles filenames: [String]) {
         do {
             let urls = filenames.map { URL(fileURLWithPath: $0) }
-            _ = try SharedQueue.shared.enqueue(urls: urls)
+            _ = try SharedQueue.shared.enqueue(urls: urls, origin: .share)
             sender.reply(toOpenOrPrint: .success)
             // During a cold launch the initial queue drain runs after the callbacks are installed.
             if statusItem != nil { queueChanged() }
@@ -228,11 +229,11 @@ struct SettingsView: View {
             }
             .font(.callout)
             Divider()
-            Toggle("Show transfer progress in Atoll", isOn: $atollEnabled)
+            Toggle("Show Share menu transfers in Atoll", isOn: $atollEnabled)
                 .onChange(of: atollEnabled) { _, enabled in
-                    if enabled { UserDefaults.standard.removeObject(forKey: AtollConnection.requested) }
+                    if enabled { AtollConnection.resetRequestForRunningHost() }
                 }
-            Text("Atoll receives the transfer status and percentage. If unavailable, the transfer panel opens instead.")
+            Text("Quick Actions open the transfer window. Sharing through Atoll or Finder’s Share menu uses the notch. Choose BOOX → Show Transfer for details.")
                 .font(.footnote).foregroundStyle(.secondary)
             Text("In Finder, choose Share → BOOX Send. In Atoll’s Shelf, select System Share Menu or BOOX Send if listed.")
                 .font(.footnote).foregroundStyle(.secondary)

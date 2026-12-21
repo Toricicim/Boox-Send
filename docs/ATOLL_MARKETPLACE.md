@@ -21,7 +21,7 @@ Requires macOS 14 or later, Atoll with extension live activities enabled, and a 
 
 Extract `BOOX-Send-<version>-macOS-Atoll.zip`, drag BOOX Send to Applications and open it once. The embedded .appex runs inside the macOS sharing system. Atoll communicates with the app through its local live activity RPC. No custom Shelf view, global drop overlay, lock screen widget, web view or Shelf read permission is required. The app only sends status and progress data to the live activity. See [setup and privacy](ATOLL.md).
 
-Test with a paired receiver and an ordinary local PDF. After enabling the app setting, use Finder → Share → BOOX Send. Check that the file appears in the chosen BOOX folder, the notch returns to its previous state and the transfer panel works with Atoll closed. For the Shelf on 3.1.0, choose System Share Menu. Direct selection of a file-only provider depends on the Atoll host change.
+Test with a paired receiver and an ordinary local PDF. After enabling the app setting, use Finder → Share → BOOX Send. Check that the file appears in the chosen BOOX folder, the notch returns to its previous state and the window stays hidden with Atoll closed. Confirm that the optional Finder Quick Action still opens the panel. For the Shelf on 3.1.0, choose System Share Menu. Direct selection of a file-only provider depends on the Atoll host change.
 
 ## Before submission
 

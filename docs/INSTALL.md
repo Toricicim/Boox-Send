@@ -3,16 +3,29 @@
 ## Atoll ile kurulum · geliştirme sürümü
 
 Mevcut BOOX Send kullanıcıları Mac uygulamasını güncelleyip **BOOX → Settings →
-Show transfer progress in Atoll** seçeneğini açabilir. Çalışan BOOX alıcısını,
+Show Share menu transfers in Atoll** seçeneğini açabilir. Çalışan BOOX alıcısını,
 eşleştirmeyi, sekiz karakterli kodu ve kayıt klasörünü koruyun.
 
-İlk kurulumda şu adımları izleyin.
+### Gönderim ve raf
+
+| İşlem | Sonuç |
+|---|---|
+| Finder → Hızlı İşlemler → Send to BOOX | Klasik aktarım penceresi açılır. |
+| Atoll’da soldaki BOOX Send kutusuna bırakma veya tıklama | İlerleme çentikte görünür. |
+| Finder → Paylaş → BOOX Send | Atoll ile aynı paylaşım eklentisi kullanılır. |
+| Sağdaki geniş alana bırakma | Dosyalar rafta saklanır. Çentikteki sayı raftaki öğelerdir. |
+
+Atoll seçeneği açıkken paylaşım eklentisi ayrı pencere açmaz. Atoll kapalıysa
+ayrıntılara menü çubuğundan **BOOX → Show Transfer** ile ulaşabilirsiniz.
+
+### İlk kurulum
 
 1. Mac ve BOOX’u Bluetooth ayarlarından eşleştirin.
 2. Uygulama paketini (`BOOX-Send-<sürüm>-macOS-Atoll.zip`) açın.
    `BOOX Send.app` dosyasını Uygulamalar’a taşıyıp bir kez açın. Paylaşım
    eklentisi uygulamanın içinde gelir. `Install.command` ve Finder Hızlı İşlemi
-   bu kurulumda isteğe bağlıdır.
+   bu pakette yer almaz. İki yolu da isteyen yeni kullanıcılar aşağıdaki
+   klasik tam paketi kurabilir. Mevcut Hızlı İşleminiz güncellemede korunur.
 3. Menü çubuğundan **BOOX → Settings** bölümünde tableti seçin.
    **Generate** ile kod oluşturun. **Get the BOOX receiver** bağlantısından
    `BOOX-Send-android.apk` dosyasını indirip tablete kurun.
@@ -21,7 +34,7 @@ eşleştirmeyi, sekiz karakterli kodu ve kayıt klasörünü koruyun.
    ile Mac’i onaylayın. BOOX Send için **Freeze** kapalı, **App Startup** açık olsun.
 5. Atoll → Settings → Extensions içinde **Enable third-party extensions** ve
    **Allow extension live activities** seçeneklerini açın. BOOX Send ayarından
-   **Show transfer progress in Atoll** seçeneğini açın.
+   **Show Share menu transfers in Atoll** seçeneğini açın.
 6. Finder → Paylaş → BOOX Send ile deneyin. Görünmüyorsa Paylaş menüsünün
    uzantı ayarlarından etkinleştirin. Atoll 3.1.0’da soldaki kutuda
    **System Share Menu** seçip dosyayı bırakın, sonra **BOOX Send**’i seçin.

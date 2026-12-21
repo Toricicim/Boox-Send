@@ -95,6 +95,7 @@ final class TransferCoordinator {
             job.state = .sending
             job.error = nil
             try store.update(job)
+            progress.origin = job.origin ?? .quickAction
             progress.phase = .connecting
             progress.filename = job.remainingFiles.first?.originalName ?? ""
             progress.detail = "Keep BOOX awake with Bluetooth on."

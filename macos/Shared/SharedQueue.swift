@@ -2,6 +2,11 @@ import Foundation
 import OSLog
 import Darwin
 
+enum TransferOrigin: String, Codable, Sendable {
+    case quickAction
+    case share
+}
+
 struct TransferJob: Codable, Identifiable, Sendable {
     enum State: String, Codable, Sendable { case pending, sending, completed, failed }
 
@@ -15,6 +20,8 @@ struct TransferJob: Codable, Identifiable, Sendable {
     // Old ISO-8601 metadata rounded to whole seconds, scrambling jobs queued
     // close together. Keep high-resolution ordering without breaking old builds.
     var enqueueOrder: TimeInterval? = nil
+    // Missing in queues written before the macOS Share extension.
+    var origin: TransferOrigin? = nil
 
     var remainingFiles: [QueuedFile] { files.filter { !(completedFileIDs ?? []).contains($0.id) } }
 }
@@ -73,7 +80,7 @@ final class SharedQueue {
         }
     }
 
-    func enqueue(urls: [URL]) throws -> TransferJob {
+    func enqueue(urls: [URL], origin: TransferOrigin = .quickAction) throws -> TransferJob {
         // Finder may launch several helpers concurrently. Serialize duplicate detection
         // across processes; job metadata itself is still published atomically.
         let queueRoot = try root
@@ -136,6 +143,7 @@ final class SharedQueue {
 
         var job = TransferJob(id: jobID, createdAt: Date(), files: files, state: .pending, error: nil)
         job.enqueueOrder = job.createdAt.timeIntervalSince1970
+        job.origin = origin
         try save(&job)
         published = true
         return job

@@ -62,25 +62,33 @@ private struct AtollTests {
     static func main() async throws {
         try checkFiles()
         try checkPrivacy()
+        precondition(AtollConnection.requestKey(for: AtollConnection.releaseHost) == "requestedAtollAccess")
+        precondition(AtollConnection.requestKey(for: AtollConnection.debugHost) != "requestedAtollAccess")
         var panel = false
-        let fallback = TransferPresentation(connect: { nil }, display: { _, show in panel = show })
-        fallback.update(TransferProgress(phase: .connecting))
+        let classic = TransferPresentation(useAtoll: { false }, connect: { fatalError() },
+                                           display: { _, show in panel = show })
+        classic.update(TransferProgress(phase: .connecting))
         precondition(panel)
+        let fallback = TransferPresentation(connect: { nil }, display: { _, show in panel = show })
+        fallback.update(TransferProgress(phase: .connecting, origin: .share))
+        precondition(!panel)
+        fallback.update(TransferProgress(phase: .failed, origin: .share))
+        precondition(!panel)
 
         let service = Activity()
         let live = TransferPresentation(connect: { service }, display: { _, show in panel = show })
-        live.update(TransferProgress(phase: .connecting))
+        live.update(TransferProgress(phase: .connecting, origin: .share))
         try await waitUntil { service.snapshots.count == 1 }
         precondition(!panel)
         for count in 1...100 {
-            live.update(TransferProgress(phase: .sending, sentBytes: UInt64(count), totalBytes: 100))
+            live.update(TransferProgress(phase: .sending, sentBytes: UInt64(count), totalBytes: 100, origin: .share))
         }
         try await waitUntil { service.snapshots.last?.phase == .sending }
         precondition(service.snapshots.count == 2 && service.snapshots.last?.fraction == 0.99)
-        live.update(TransferProgress(phase: .done))
+        live.update(TransferProgress(phase: .done, origin: .share))
         try await waitUntil { service.snapshots.last?.phase == .done }
-        live.update(TransferProgress(phase: .connecting))
-        live.update(TransferProgress(phase: .done))
+        live.update(TransferProgress(phase: .connecting, origin: .share))
+        live.update(TransferProgress(phase: .done, origin: .share))
         try await waitUntil { service.dismissed }
         precondition(!panel)
 
@@ -88,18 +96,36 @@ private struct AtollTests {
             let lost = Activity()
             lost.unavailable = rejectInitially
             let connection = TransferPresentation(connect: { lost }, display: { _, show in panel = show })
-            connection.update(TransferProgress(phase: .connecting))
+            connection.update(TransferProgress(phase: .connecting, origin: .share))
             if !rejectInitially {
                 try await waitUntil { !lost.snapshots.isEmpty }
                 lost.unavailable = true
-                connection.update(TransferProgress(phase: .sending))
+                connection.update(TransferProgress(phase: .sending, origin: .share))
             }
-            try await waitUntil { panel && lost.dismissed }
+            try await waitUntil { lost.dismissed }
+            precondition(!panel)
         }
         let error = TransferPresentation(connect: { Activity() }, display: { _, show in panel = show })
-        error.update(TransferProgress(phase: .connecting))
-        error.update(TransferProgress(phase: .failed))
+        error.update(TransferProgress(phase: .connecting, origin: .share))
+        error.update(TransferProgress(phase: .failed, origin: .share))
+        precondition(!panel)
+        let first = Activity()
+        let second = Activity()
+        var services = [first, second]
+        let mixed = TransferPresentation(connect: { services.removeFirst() }, display: { _, show in panel = show })
+        mixed.update(TransferProgress(phase: .sending, origin: .quickAction))
+        precondition(panel && services.count == 2)
+        mixed.update(TransferProgress(phase: .connecting, origin: .share))
+        try await waitUntil { !first.snapshots.isEmpty }
+        precondition(!panel)
+        mixed.update(TransferProgress(phase: .connecting, origin: .quickAction))
         precondition(panel)
-        print("PASS: share validation, privacy, coalescing, restart, dismissal and fallback")
+        mixed.update(TransferProgress(phase: .connecting, origin: .share))
+        try await waitUntil { first.dismissed && !second.snapshots.isEmpty }
+        precondition(!panel)
+        mixed.update(TransferProgress(phase: .done, origin: .quickAction))
+        try await waitUntil { second.dismissed }
+        precondition(panel)
+        print("PASS: share validation, privacy, coalescing, restart, dismissal, host permissions and Quick Action vs. Share routing in one batch")
     }
 }

@@ -54,13 +54,34 @@ protocol TransferActivity: AnyObject {
 @MainActor
 final class AtollConnection: TransferActivity {
     static let preference = "showTransfersInAtoll"
-    static let requested = "requestedAtollAccess"
+    static let releaseHost = "com.Ebullioscopic.Atoll"
+    static let debugHost = releaseHost + ".dev"
+
+    // Each Atoll installation keeps its own client authorization registry.
+    // Preserve the original key for the release app, including revoked clients.
+    static func requestKey(for host: String) -> String {
+        host == releaseHost ? "requestedAtollAccess" : "requestedAtollAccess." + host
+    }
+
+    static func resetRequestForRunningHost() {
+        guard let host = runningHost else { return }
+        UserDefaults.standard.removeObject(forKey: requestKey(for: host))
+    }
+
+    private static var runningHost: String? {
+        [releaseHost, debugHost].first {
+            !NSRunningApplication.runningApplications(withBundleIdentifier: $0).isEmpty
+        }
+    }
+
+    private let authorizationKey: String
     private let bundleID: String
     private let socket: URLSessionWebSocketTask
     private var presented = false
     private let defaults: UserDefaults
 
-    init(bundleID: String, defaults: UserDefaults = .standard) {
+    init(bundleID: String, host: String, defaults: UserDefaults = .standard) {
+        self.authorizationKey = Self.requestKey(for: host)
         self.bundleID = bundleID
         self.defaults = defaults
         socket = URLSession.shared.webSocketTask(with: URL(string: "ws://127.0.0.1:9020")!)
@@ -69,20 +90,16 @@ final class AtollConnection: TransferActivity {
     }
 
     static func makeIfRunning() -> TransferActivity? {
-        guard let id = Bundle.main.bundleIdentifier else { return nil }
-        let host = "com.Ebullioscopic.Atoll"
-        let hosts = id.hasSuffix(".Dev") ? [host, host + ".dev"] : [host]
-        guard hosts.contains(where: { !NSRunningApplication.runningApplications(withBundleIdentifier: $0).isEmpty })
-        else { return nil }
-        return AtollConnection(bundleID: id)
+        guard let id = Bundle.main.bundleIdentifier, let host = runningHost else { return nil }
+        return AtollConnection(bundleID: id, host: host)
     }
 
     func publish(_ snapshot: AtollSnapshot) async throws {
         if !presented {
             // Never request access again automatically after the user revokes it.
-            let checkOnly = defaults.bool(forKey: Self.requested)
+            let checkOnly = defaults.bool(forKey: authorizationKey)
             let reply = try await call(checkOnly ? "checkAuthorization" : "requestAuthorization")
-            defaults.set(true, forKey: Self.requested)
+            defaults.set(true, forKey: authorizationKey)
             guard reply["authorized"] as? Bool == true else { throw Failure.denied }
         }
         let result = try await call(presented ? "updateLiveActivity" : "presentLiveActivity",
