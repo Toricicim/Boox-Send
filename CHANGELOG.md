@@ -5,6 +5,8 @@ Versioning where practical.
 
 ## Unreleased
 
+- Ship an app-only Mac archive for Atoll users and link to the Android receiver
+  from Mac settings. Keep the original package for Quick Action installations.
 - Add a file-only macOS Share extension alongside the Finder Quick Action.
 - Show optional Atoll live activities for Bluetooth transfers. Keep the regular
   progress panel available for failures, manual inspection and offline use.

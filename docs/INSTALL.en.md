@@ -1,5 +1,19 @@
 # Installation and troubleshooting
 
+## App-only installation for Atoll · development build
+
+Already paired? Update the Mac app and enable **BOOX → Settings → Show transfer
+progress in Atoll**. Keep your existing receiver, pairing, setup code and folder.
+
+For a first installation, pair the devices as in step 1 below. Open
+`BOOX-Send-<version>-macOS-Atoll.zip`, drag `BOOX Send.app` to Applications
+and launch it. The Share extension is inside the app. Skip the Finder workflow
+installer and proceed to **BOOX → Settings** to choose your device and generate
+the code. **Get the BOOX receiver** opens the release page with the Android APK.
+Complete step 3, then follow the [Atoll setup and sharing guide](ATOLL.md).
+
+Choose the complete package below if you also want the Finder Quick Action.
+
 ## Complete release installation
 
 ### 1. Pair Mac and BOOX

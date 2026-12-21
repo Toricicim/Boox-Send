@@ -53,12 +53,21 @@ Submit the app archive with `xcrun notarytool`, wait for acceptance, and staple
 the ticket with `xcrun stapler staple` before producing the final ZIP. Do not
 tell users to disable Gatekeeper.
 
+## App-only archive
+
+The package script also creates `BOOX-Send-<version>-macOS-Atoll.zip` with a
+single app at the archive root. This uses the same bundle ID, settings and
+embedded share service as the complete package. The updater continues to
+download the complete archive and replace just the app. If signing for a public
+release, rebuild both archives from the same notarized app. Keep the full
+archive name unchanged for existing clients. See [Marketplace notes](ATOLL_MARKETPLACE.md).
+
 ## GitHub release
 
 1. Run `make check` and the hardware acceptance test.
 2. Push the repository and create a `v<version>` tag.
-3. The release workflow builds the universal Mac ZIP and stable-key Android
-   APK, then creates a draft GitHub Release. Its Mac asset is ad-hoc signed;
-   replace it with a Developer ID-signed and notarized ZIP for a public release.
-4. Download and test both assets on clean devices.
+3. The release workflow builds both universal Mac ZIPs and the stable-key Android
+   APK, then creates a draft GitHub Release. Replace the ad-hoc Mac packages
+   with Developer ID-signed and notarized builds for a public release.
+4. Download and test all assets on clean devices.
 5. Add release notes from `CHANGELOG.md` and publish the draft.

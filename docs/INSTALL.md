@@ -1,5 +1,35 @@
 # Kurulum ve sorun giderme
 
+## Atoll ile kurulum · geliştirme sürümü
+
+Mevcut BOOX Send kullanıcıları Mac uygulamasını güncelleyip **BOOX → Settings →
+Show transfer progress in Atoll** seçeneğini açabilir. Çalışan BOOX alıcısını,
+eşleştirmeyi, sekiz karakterli kodu ve kayıt klasörünü koruyun.
+
+İlk kurulumda şu adımları izleyin.
+
+1. Mac ve BOOX’u Bluetooth ayarlarından eşleştirin.
+2. Uygulama paketini (`BOOX-Send-<sürüm>-macOS-Atoll.zip`) açın.
+   `BOOX Send.app` dosyasını Uygulamalar’a taşıyıp bir kez açın. Paylaşım
+   eklentisi uygulamanın içinde gelir. `Install.command` ve Finder Hızlı İşlemi
+   bu kurulumda isteğe bağlıdır.
+3. Menü çubuğundan **BOOX → Settings** bölümünde tableti seçin.
+   **Generate** ile kod oluşturun. **Get the BOOX receiver** bağlantısından
+   `BOOX-Send-android.apk` dosyasını indirip tablete kurun.
+4. Tablette aynı kodu **Save Code** ile kaydedin. **Choose Destination Folder**
+   ile örneğin `Books` klasörünü seçin ve **Associate Mac as Companion Device**
+   ile Mac’i onaylayın. BOOX Send için **Freeze** kapalı, **App Startup** açık olsun.
+5. Atoll → Settings → Extensions içinde **Enable third-party extensions** ve
+   **Allow extension live activities** seçeneklerini açın. BOOX Send ayarından
+   **Show transfer progress in Atoll** seçeneğini açın.
+6. Finder → Paylaş → BOOX Send ile deneyin. Görünmüyorsa Paylaş menüsünün
+   uzantı ayarlarından etkinleştirin. Atoll 3.1.0’da soldaki kutuda
+   **System Share Menu** seçip dosyayı bırakın, sonra **BOOX Send**’i seçin.
+   Doğrudan BOOX Send seçimi, dosya servislerini listeleyen Atoll sürümünü
+   gerektirir. [Ayrıntılı bilgi](ATOLL.md)
+
+Aşağıdaki klasik paket, Finder Hızlı İşlemi’ni de kurmak isteyenler içindir.
+
 ## Hazır sürüm paketi
 
 ### Mac

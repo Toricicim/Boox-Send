@@ -221,14 +221,22 @@ struct SettingsView: View {
                 TextField("Setup code", text: $config.setupCode).textFieldStyle(.roundedBorder)
                 Button("Generate") { config.generateCode() }
             }
+            VStack(alignment: .leading, spacing: 4) {
+                Text("On your BOOX, install the receiver APK, enter this code, choose a folder and associate this Mac.")
+                    .fixedSize(horizontal: false, vertical: true)
+                Link("Get the BOOX receiver", destination: URL(string: "https://github.com/Toricicim/Boox-Send/releases/latest")!)
+            }
+            .font(.callout)
+            Divider()
             Toggle("Show transfer progress in Atoll", isOn: $atollEnabled)
                 .onChange(of: atollEnabled) { _, enabled in
                     if enabled { UserDefaults.standard.removeObject(forKey: AtollConnection.requested) }
                 }
             Text("Atoll receives the transfer status and percentage. If unavailable, the transfer panel opens instead.")
                 .font(.footnote).foregroundStyle(.secondary)
-            Text("In Finder, use Quick Actions > Send to BOOX for the selected files.")
+            Text("In Finder, choose Share → BOOX Send. In Atoll’s Shelf, select System Share Menu or BOOX Send if listed.")
                 .font(.footnote).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(20)
         .frame(width: 520)

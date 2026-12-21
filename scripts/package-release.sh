@@ -26,3 +26,10 @@ archive="$release_root/BOOX-Send-$version-macOS-universal.zip"
 rm -f "$archive"
 ditto -c -k --sequesterRsrc --keepParent "$package_root" "$archive"
 echo "Release package ready: $archive"
+
+# Atoll users only need the app with its embedded macOS Share extension.
+# Keep the existing universal installer archive for Finder and in-app updates.
+standalone="$release_root/BOOX-Send-$version-macOS-Atoll.zip"
+rm -f "$standalone"
+ditto -c -k --norsrc --keepParent "$release_root/BOOX Send.app" "$standalone"
+echo "App-only package ready: $standalone"

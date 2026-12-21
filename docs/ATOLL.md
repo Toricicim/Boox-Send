@@ -43,4 +43,4 @@ To remove the preview, quit it, disable its share extension, and remove only `bu
 
 ## Packaging
 
-Run `BOOX_SEND_RELEASE_ROOT="$PWD/build/atoll-universal" ./scripts/package-release.sh` for a local universal build in a separate directory. The archive retains the current project version. Before distribution, follow the [release guide](RELEASING.md) and [Marketplace notes](ATOLL_MARKETPLACE.md). A Marketplace listing and Atoll’s Quick Share discovery change are reviewed separately.
+Run `BOOX_SEND_RELEASE_ROOT="$PWD/build/atoll-universal" ./scripts/package-release.sh` for a local universal build in a separate directory. The app-only archive ends in `-macOS-Atoll.zip`. The complete archive ends in `-macOS-universal.zip` and includes the optional Finder workflow and installer. Both retain the current project version. Before distribution, follow the [release guide](RELEASING.md) and [Marketplace notes](ATOLL_MARKETPLACE.md). A Marketplace listing and Atoll’s Quick Share discovery change are reviewed separately.
