@@ -233,7 +233,7 @@ struct SettingsView: View {
                 .onChange(of: atollEnabled) { _, enabled in
                     if enabled { AtollConnection.resetRequestForRunningHost() }
                 }
-            Text("Quick Actions open the transfer window. Sharing through Atoll or Finder’s Share menu uses the notch. Choose BOOX → Show Transfer for details.")
+            Text("Quick Actions always open the transfer window. When this setting is on, Share uses the notch. If Atoll is closed, choose BOOX → Show Transfer for details.")
                 .font(.footnote).foregroundStyle(.secondary)
             Text("In Finder, choose Share → BOOX Send. In Atoll’s Shelf, select System Share Menu or BOOX Send if listed.")
                 .font(.footnote).foregroundStyle(.secondary)

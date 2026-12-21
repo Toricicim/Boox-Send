@@ -15,8 +15,9 @@ cihazının `Books` klasörüne gönderin.
 
 ## Neler yapar?
 
-- **Geliştirme sürümünde** Finder → Paylaş → BOOX Send ile dosya gönderebilir,
-  aktarımı [Atoll üzerinden çentikte izleyebilirsiniz](ATOLL.md).
+- [Mac 1.2 betasında](https://github.com/Toricicim/Boox-Send/releases/tag/v1.2.0-beta.1)
+  Finder → Paylaş → BOOX Send ile dosya gönderebilir, isterseniz aktarımı
+  [Atoll üzerinden çentikte izleyebilirsiniz](ATOLL.md).
 - Finder’da tek veya birden fazla dosya için sağ tık menüsü ekler.
 - Dosyaları yalnızca eşleştirilmiş Mac ile BOOX arasında Bluetooth RFCOMM
   üzerinden taşır; sunucu veya hesap gerekmez.
@@ -136,8 +137,10 @@ değildir.
 
 ### GitHub sürüm paketinden
 
-1. GitHub’daki **Releases** sayfasından macOS ZIP dosyasını ve Android APK’yı
-   indirin.
+1. [Kararlı sürüm](https://github.com/Toricicim/Boox-Send/releases/latest)
+   sayfasından macOS **universal** ZIP dosyasını ve Android APK’yı indirin.
+   Mac betasını denemek için beta sayfasındaki **universal** ZIP’i kullanın.
+   Mevcut kullanıcılar tabletteki uygulamayı ve eşleştirmeyi koruyabilir.
 2. ZIP’i açıp `Install.command` dosyasına çift tıklayın. Apple imzasız bir test
    sürümünde macOS engellerse dosyaya sağ tıklayıp **Aç** seçeneğini kullanın.
 3. APK’yı BOOX’a kopyalayıp açın veya USB hata ayıklama ile kurun:

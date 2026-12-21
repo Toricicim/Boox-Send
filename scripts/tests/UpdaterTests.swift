@@ -10,6 +10,11 @@ struct UpdaterTests {
         precondition(!AppUpdater.isNewer("v1.0.6", than: "1.0.6"))
         precondition(!AppUpdater.isNewer("v1.0.5", than: "1.0.6"))
         precondition(!AppUpdater.isNewer("v1.0.7-beta", than: "1.0.6"))
+        precondition(!AppUpdater.isNewer("v1.2.0-beta.1", than: "1.1.0"))
+        precondition(!AppUpdater.isNewer("v1.1.0", than: "1.2.0", installedBeta: true))
+        precondition(!AppUpdater.isNewer("v1.2.0-beta.2", than: "1.2.0", installedBeta: true))
+        precondition(AppUpdater.isNewer("v1.2.0", than: "1.2.0", installedBeta: true))
+        precondition(!AppUpdater.isNewer("v1.2.0", than: "1.2.0"))
         precondition(!AppUpdater.isNewer("v1..7", than: "1.0.6"))
         precondition(!AppUpdater.isNewer("v999999999999999999999.0.1", than: "1.0.6"))
         func assetAccepted(_ url: String, digest: String?) -> Bool {

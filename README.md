@@ -17,7 +17,7 @@ Bluetooth, without a cloud service, internet connection, or cable.
 
 ## Features
 
-- **In development** — [Share files with BOOX Send and see progress in Atoll](docs/ATOLL.md).
+- **[Mac 1.2 beta](https://github.com/Toricicim/Boox-Send/releases/tag/v1.2.0-beta.1)** adds Finder → Share → BOOX Send and [optional progress in Atoll](docs/ATOLL.md).
 - A Finder Quick Action for one or more selected files.
 - Bluetooth RFCOMM transfer directly between paired devices; no server or
   account.
@@ -126,6 +126,12 @@ for source installation or Bluetooth transfers.
 
 ## Installation and first-time setup
 
+The [stable release](https://github.com/Toricicim/Boox-Send/releases/latest)
+includes both apps. To try the Mac beta, choose the **universal** ZIP for
+Quick Actions and Share. The app-only installation skips the Finder
+workflow. Both packages support Atoll. If already paired, keep your existing
+receiver and setup code.
+
 ### 1. Pair the devices
 
 1. Turn on Bluetooth on both devices.
@@ -150,7 +156,7 @@ for source installation or Bluetooth transfers.
 
 ### 3. Install the BOOX side
 
-1. Download `BOOX-Send-android.apk` from the same release.
+1. Download `BOOX-Send-android.apk` from the [stable release](https://github.com/Toricicim/Boox-Send/releases/latest).
 2. Copy it to the BOOX, open it in the BOOX file manager, and approve
    installation from that source if Android asks. Alternatively, install it
    over USB debugging:

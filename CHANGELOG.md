@@ -3,7 +3,10 @@
 All notable changes are documented here. This project follows Semantic
 Versioning where practical.
 
-## Unreleased
+## 1.2.0-beta.1 - 2026-12-21
+
+This macOS beta works with the stable 1.1.0 BOOX receiver. Existing users can
+keep their setup code, Bluetooth pairing and destination folder.
 
 - Ship an app-only Mac archive for Atoll users and link to the Android receiver
   from Mac settings. Keep the original package for Quick Action installations.
@@ -13,6 +16,8 @@ Versioning where practical.
   the regular window. Preserve this choice across retries and mixed queues.
 - Add isolated preview and device-test builds and regression tests for file
   selection, live activity privacy, progress and fallback behavior.
+- Let beta users update to the matching stable release when it ships. Stable
+  users continue to receive only stable releases.
 
 ## 1.1.0 - 2026-10-22
 

@@ -1,6 +1,12 @@
 # Installation and troubleshooting
 
-## App-only installation for Atoll · development build
+## [Mac 1.2 beta](https://github.com/Toricicim/Boox-Send/releases/tag/v1.2.0-beta.1)
+
+Choose the ZIP ending in **macOS-universal.zip** for both Quick Actions and Share. The beta
+is a manual Mac installation. It works with the stable 1.1.0 Android app.
+Atoll is optional and off by default.
+
+### App-only installation for Atoll
 
 Already paired? Update the Mac app and enable **BOOX → Settings → Show Share menu
 transfers in Atoll**. Keep your existing receiver, pairing, setup code and folder.
@@ -40,7 +46,7 @@ The installer places the app in `/Applications` and `Send to BOOX.workflow` in
 
 ### 3. Install and configure the BOOX app
 
-1. Download `BOOX-Send-android.apk` from the same release.
+1. Download `BOOX-Send-android.apk` from the [stable release](https://github.com/Toricicim/Boox-Send/releases/latest).
 2. Copy it to the BOOX and open it in the file manager. Allow installation from
    that source if Android asks. Alternatively, use Android Platform Tools:
 

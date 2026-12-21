@@ -4,6 +4,15 @@ set -eu
 project_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 output_root=${1:-"$project_root/build/release"}
 version=$(tr -d '[:space:]' < "$project_root/VERSION")
+if ! printf '%s\n' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-beta\.[1-9][0-9]*)?$'; then
+    echo "Expected VERSION in X.Y.Z or X.Y.Z-beta.N format" >&2
+    exit 1
+fi
+short_version=${version%-beta.*}
+build_number=$short_version
+if [ "$short_version" != "$version" ]; then
+    build_number="${short_version}b${version##*.}"
+fi
 architectures=${BOOX_SEND_ARCHS:-$(uname -m)}
 sdk_path=$(xcrun --sdk macosx --show-sdk-path)
 app_name="BOOX Send"
@@ -42,8 +51,11 @@ for bundle in "$stage_app" "$plugin"; do
     plist="$bundle/Contents/Info.plist"
     plutil -replace CFBundleName -string "$app_name" "$plist"
     plutil -replace CFBundleDisplayName -string "$app_name" "$plist"
-    plutil -replace CFBundleShortVersionString -string "$version" "$plist"
-    plutil -replace CFBundleVersion -string "${BOOX_SEND_BUILD_NUMBER:-1}" "$plist"
+    plutil -replace CFBundleShortVersionString -string "$short_version" "$plist"
+    plutil -replace CFBundleVersion -string "${BOOX_SEND_BUILD_NUMBER:-$build_number}" "$plist"
+    if [ "$short_version" != "$version" ]; then
+        plutil -insert BooxSendBeta -string "${version##*.}" "$plist"
+    fi
     cp "$project_root/macos/Shared/BooxSend.icns" "$bundle/Contents/Resources/"
 done
 if [ "${BOOX_SEND_DEV:-0}" = 1 ]; then

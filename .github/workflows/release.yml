@@ -13,6 +13,9 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v7
+      - name: Check release tag against VERSION
+        if: github.ref_type == 'tag'
+        run: test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
       - name: Build universal package
         env:
           BOOX_SEND_ARCHS: arm64 x86_64
@@ -25,6 +28,8 @@ jobs:
             build/release/*-macOS-Atoll.zip
 
   android:
+    # Mac betas use the receiver from the latest stable release.
+    if: ${{ !contains(github.ref_name, '-beta.') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -60,6 +65,10 @@ jobs:
 
   release:
     needs: [macos, android]
+    if: >-
+      !cancelled() && needs.macos.result == 'success' &&
+      (needs.android.result == 'success' ||
+       (contains(github.ref_name, '-beta.') && needs.android.result == 'skipped'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v8
@@ -70,5 +79,7 @@ jobs:
       - uses: softprops/action-gh-release@v3
         with:
           draft: true
+          prerelease: ${{ contains(github.ref_name, '-beta.') }}
           generate_release_notes: true
+          fail_on_unmatched_files: true
           files: artifacts/*

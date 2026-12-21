@@ -2,11 +2,17 @@
 
 ## Versioning
 
-Update these values together:
+For stable releases, update these values together:
 
 - `VERSION`
 - Android `versionCode` and `versionName` in `android/app/build.gradle.kts`
 - `CHANGELOG.md`
+
+For a Mac beta, use `X.Y.Z-beta.N` in `VERSION` and the changelog. Leave the
+Android version unchanged. Tag the same commit with `vX.Y.Z-beta.N`. The tag
+workflow skips APK signing and drafts a prerelease with both Mac packages.
+Link the current stable receiver in the notes. Keep the prerelease flag on
+when publishing. The Mac updater offers the final X.Y.Z to beta users.
 
 ## Android signing
 

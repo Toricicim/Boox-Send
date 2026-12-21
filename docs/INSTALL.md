@@ -1,6 +1,13 @@
 # Kurulum ve sorun giderme
 
-## Atoll ile kurulum · geliştirme sürümü
+## [Mac 1.2 beta](https://github.com/Toricicim/Boox-Send/releases/tag/v1.2.0-beta.1)
+
+Hızlı İşlemler ve Paylaş menülerini birlikte kullanmak için **macOS-universal.zip**
+ile biten paketi seçin. Beta Mac’e elle kurulur. Atoll isteğe bağlıdır ve
+başlangıçta kapalıdır. İlk kurulumda tablet için [kararlı sürümdeki APK’yı](https://github.com/Toricicim/Boox-Send/releases/latest)
+kullanın.
+
+### Atoll ile kurulum
 
 Mevcut BOOX Send kullanıcıları Mac uygulamasını güncelleyip **BOOX → Settings →
 Show Share menu transfers in Atoll** seçeneğini açabilir. Çalışan BOOX alıcısını,

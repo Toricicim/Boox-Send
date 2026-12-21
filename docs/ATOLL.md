@@ -1,6 +1,6 @@
 # BOOX Send with Atoll
 
-This integration is in development. The Mac app includes a macOS Share extension and can show one live activity per transfer queue. The Android receiver and the Finder Quick Action continue to work as before.
+The [Mac beta](https://github.com/Toricicim/Boox-Send/releases/tag/v1.2.0-beta.1) includes a macOS Share extension and can show one live activity per transfer queue. The Android receiver and the Finder Quick Action continue to work as before. Atoll is optional and the integration is off by default.
 
 ## Send a file
 

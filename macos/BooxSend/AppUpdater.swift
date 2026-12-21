@@ -23,7 +23,7 @@ final class AppUpdater: ObservableObject {
         let size: Int
     }
 
-    static func isNewer(_ next: String, than current: String) -> Bool {
+    static func isNewer(_ next: String, than current: String, installedBeta: Bool = false) -> Bool {
         func parts(_ value: String) -> [Int]? {
             let text = value.hasPrefix("v") ? String(value.dropFirst()) : value
             let pieces = text.split(separator: ".", omittingEmptySubsequences: false)
@@ -32,7 +32,8 @@ final class AppUpdater: ObservableObject {
             return numbers.count == 3 ? numbers : nil
         }
         guard let a = parts(next), let b = parts(current) else { return false }
-        return b.lexicographicallyPrecedes(a)
+        // A beta and its final release share the numeric CFBundleShortVersionString.
+        return b.lexicographicallyPrecedes(a) || (installedBeta && a == b)
     }
 
     func check(manual: Bool) {
@@ -54,13 +55,17 @@ final class AppUpdater: ObservableObject {
                 let release = try JSONDecoder().decode(Release.self, from: data)
                 guard !release.draft, !release.prerelease else { throw failure("No stable release is available.") }
                 let current = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.0.0"
-                if Self.isNewer(release.tag_name, than: current) {
+                let beta = Bundle.main.object(forInfoDictionaryKey: "BooxSendBeta") as? String
+                if Self.isNewer(release.tag_name, than: current, installedBeta: beta != nil) {
                     _ = try Self.asset(for: release)
                     availableVersion = release.tag_name
                     if manual { DispatchQueue.main.async { self.offer(release) } }
                 } else {
                     availableVersion = nil
-                    if manual { message("You're up to date", "BOOX Send \(current) is installed.") }
+                    if manual {
+                        let label = current + (beta.map { "-beta.\($0)" } ?? "")
+                        message("You're up to date", "BOOX Send \(label) is installed. No newer stable release is available.")
+                    }
                 }
                 defaults.set(now, forKey: "lastUpdateSuccess")
             } catch {

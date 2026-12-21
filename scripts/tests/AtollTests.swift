@@ -69,6 +69,11 @@ private struct AtollTests {
                                            display: { _, show in panel = show })
         classic.update(TransferProgress(phase: .connecting))
         precondition(panel)
+        for phase: TransferProgress.Phase in [.connecting, .sending, .retrying, .verifying, .done, .failed] {
+            panel = false
+            classic.update(TransferProgress(phase: phase, origin: .share))
+            precondition(panel)
+        }
         let fallback = TransferPresentation(connect: { nil }, display: { _, show in panel = show })
         fallback.update(TransferProgress(phase: .connecting, origin: .share))
         precondition(!panel)
