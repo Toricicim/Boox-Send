@@ -15,6 +15,8 @@ cihazının `Books` klasörüne gönderin.
 
 ## Neler yapar?
 
+- **Geliştirme sürümünde** Finder → Paylaş → BOOX Send ile dosya gönderebilir,
+  aktarımı [Atoll üzerinden çentikte izleyebilirsiniz](ATOLL.md).
 - Finder’da tek veya birden fazla dosya için sağ tık menüsü ekler.
 - Dosyaları yalnızca eşleştirilmiş Mac ile BOOX arasında Bluetooth RFCOMM
   üzerinden taşır; sunucu veya hesap gerekmez.

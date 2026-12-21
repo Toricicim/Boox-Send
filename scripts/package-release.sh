@@ -3,7 +3,11 @@ set -eu
 
 project_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 version=$(tr -d '[:space:]' < "$project_root/VERSION")
-release_root="$project_root/build/release"
+if [ "${BOOX_SEND_DEV:-0}" = 1 ]; then
+    echo "Cannot package a test app as a release." >&2
+    exit 1
+fi
+release_root="${BOOX_SEND_RELEASE_ROOT:-$project_root/build/release}"
 package_root="$release_root/BOOX-Send-$version-macOS"
 
 BOOX_SEND_ARCHS="${BOOX_SEND_ARCHS:-arm64 x86_64}" \

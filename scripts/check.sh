@@ -5,6 +5,8 @@ project_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 
 plutil -lint \
   "$project_root/macos/BooxSend/Info.plist" \
+  "$project_root/macos/BooxSendShare/Info.plist" \
+  "$project_root/macos/BooxSendShare/Share.entitlements" \
   "$project_root/macos/BooxSend/BooxSend.entitlements" \
   "$project_root/macos/BooxSendFinder/Info.plist" \
   "$project_root/macos/BooxSendFinder/BooxSendFinder.entitlements" \
@@ -19,6 +21,8 @@ done
 swiftc -frontend -parse \
   "$project_root"/macos/Shared/*.swift \
   "$project_root"/macos/BooxSend/*.swift \
+  "$project_root"/macos/BooxSendShare/*.swift \
+  "$project_root"/macos/Dev/*.swift \
   "$project_root"/macos/BooxSendFinder/*.swift \
   "$project_root"/macos/Tests/*.swift
 swiftc -frontend -parse \
@@ -27,6 +31,7 @@ swiftc -frontend -parse \
   "$project_root"/macos/BooxSendQueue/main.swift
 sh "$project_root/scripts/test-macos-updater.sh"
 sh "$project_root/scripts/test-macos-transfers.sh"
+sh "$project_root/scripts/test-macos-atoll.sh"
 sh "$project_root/scripts/test-macos-update-install.sh"
 
 if command -v shellcheck >/dev/null 2>&1; then

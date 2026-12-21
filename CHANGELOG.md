@@ -3,6 +3,14 @@
 All notable changes are documented here. This project follows Semantic
 Versioning where practical.
 
+## Unreleased
+
+- Add a file-only macOS Share extension alongside the Finder Quick Action.
+- Show optional Atoll live activities for Bluetooth transfers. Keep the regular
+  progress panel available for failures, manual inspection and offline use.
+- Add isolated preview and device-test builds and regression tests for file
+  selection, live activity privacy, progress and fallback behavior.
+
 ## 1.1.0 - 2026-10-22
 
 - Add a minimal non-activating Mac transfer panel with whole-queue byte progress,

@@ -24,8 +24,24 @@ targets:
         ENABLE_APP_SANDBOX: YES
     dependencies:
       - framework: IOBluetooth.framework
+      - target: BooxSendShare
+        embed: true
       - target: BooxSendFinder
         embed: true
+  BooxSendShare:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: BooxSendShare
+      - path: Shared/BooxSend.icns
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aliumutaltas.BooxSend.Share
+        INFOPLIST_FILE: BooxSendShare/Info.plist
+        CODE_SIGN_ENTITLEMENTS: BooxSendShare/Share.entitlements
+        ENABLE_APP_SANDBOX: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
   BooxSendFinder:
     type: app-extension
     platform: macOS
@@ -56,4 +72,5 @@ schemes:
       targets:
         BooxSend: all
         BooxSendFinder: all
+        BooxSendShare: all
         BooxSendTests: [test]

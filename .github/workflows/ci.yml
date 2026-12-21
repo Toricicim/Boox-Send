@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v7
       - name: Validate plist and Swift sources
         run: |
-          plutil -lint macos/BooxSend/Info.plist
+          plutil -lint macos/BooxSend/Info.plist macos/BooxSendShare/Info.plist macos/BooxSendShare/Share.entitlements
           plutil -lint "macos/QuickAction/Send to BOOX.workflow/Contents/Info.plist"
           plutil -lint "macos/QuickAction/Send to BOOX.workflow/Contents/document.wflow"
           xcrun swiftc -typecheck -framework SwiftUI -framework AppKit -framework IOBluetooth -framework UserNotifications macos/Shared/*.swift macos/BooxSend/*.swift
@@ -27,6 +27,8 @@ jobs:
         run: sh scripts/test-macos-updater.sh
       - name: Test transfer queue, retries and progress
         run: sh scripts/test-macos-transfers.sh
+      - name: Test sharing and Atoll presentation
+        run: sh scripts/test-macos-atoll.sh
       - name: Test update installation and rollback
         run: sh scripts/test-macos-update-install.sh
       - name: Verify signature

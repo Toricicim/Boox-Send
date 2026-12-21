@@ -17,6 +17,7 @@ Bluetooth, without a cloud service, internet connection, or cable.
 
 ## Features
 
+- **In development** — [Share files with BOOX Send and see progress in Atoll](docs/ATOLL.md).
 - A Finder Quick Action for one or more selected files.
 - Bluetooth RFCOMM transfer directly between paired devices; no server or
   account.

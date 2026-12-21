@@ -18,11 +18,20 @@ final class TransferProgressPanel {
     private var panel: NSPanel?
     private var dismissWorkItem: DispatchWorkItem?
     private var dismissed = false
+    private var manuallyShown = false
     var retry: (() -> Void)?
 
-    func update(_ progress: TransferProgress) {
-        if progress.isActive && !model.progress.isActive { dismissed = false }
+    func update(_ progress: TransferProgress, present: Bool = true) {
+        if progress.isActive && !model.progress.isActive {
+            dismissed = false
+            manuallyShown = false
+        }
         model.progress = progress
+        if !present && !manuallyShown {
+            dismissWorkItem?.cancel()
+            panel?.orderOut(nil)
+            return
+        }
         guard progress.phase != .idle, !dismissed else { return }
         if panel == nil {
             let panel = TransferHUDPanel(contentRect: NSRect(x: 0, y: 0, width: 340, height: 126),
@@ -54,6 +63,7 @@ final class TransferProgressPanel {
     func show() {
         guard model.progress.phase != .idle else { return }
         dismissed = false
+        manuallyShown = true
         update(model.progress)
     }
 

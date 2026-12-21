@@ -19,6 +19,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var settingsWindow: NSWindow?
     private var idleQuitWorkItem: DispatchWorkItem?
     private let progressPanel = TransferProgressPanel()
+    private lazy var presentation = TransferPresentation(connect: {
+        guard UserDefaults.standard.bool(forKey: AtollConnection.preference) else { return nil }
+        return AtollConnection.makeIfRunning()
+    }, display: { [weak self] in self?.progressPanel.update($0, present: $1) })
     private var transferProgress = TransferProgress()
     private let logger = Logger(subsystem: "com.aliumutaltas.BooxSend", category: "lifecycle")
 
@@ -27,7 +31,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let urls = filenames.map { URL(fileURLWithPath: $0) }
             _ = try SharedQueue.shared.enqueue(urls: urls)
             sender.reply(toOpenOrPrint: .success)
-            queueChanged()
+            // During a cold launch the initial queue drain runs after the callbacks are installed.
+            if statusItem != nil { queueChanged() }
         } catch {
             sender.reply(toOpenOrPrint: .failure)
             let content = UNMutableNotificationContent()
@@ -57,7 +62,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         TransferCoordinator.shared.onProgress = { [weak self] progress in
             guard let self else { return }
             self.transferProgress = progress
-            self.progressPanel.update(progress)
+            self.presentation.update(progress)
             self.rebuildMenu()
             if progress.isActive { self.cancelAutomaticQuit() }
         }
@@ -200,6 +205,7 @@ private extension Optional where Wrapped == String {
 }
 
 struct SettingsView: View {
+    @AppStorage(AtollConnection.preference) private var atollEnabled = false
     @StateObject private var config = ConfigurationStore.shared
 
     var body: some View {
@@ -215,6 +221,12 @@ struct SettingsView: View {
                 TextField("Setup code", text: $config.setupCode).textFieldStyle(.roundedBorder)
                 Button("Generate") { config.generateCode() }
             }
+            Toggle("Show transfer progress in Atoll", isOn: $atollEnabled)
+                .onChange(of: atollEnabled) { _, enabled in
+                    if enabled { UserDefaults.standard.removeObject(forKey: AtollConnection.requested) }
+                }
+            Text("Atoll receives the transfer status and percentage. If unavailable, the transfer panel opens instead.")
+                .font(.footnote).foregroundStyle(.secondary)
             Text("In Finder, use Quick Actions > Send to BOOX for the selected files.")
                 .font(.footnote).foregroundStyle(.secondary)
         }
