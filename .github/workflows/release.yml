@@ -55,18 +55,23 @@ jobs:
           BOOX_SEND_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           BOOX_SEND_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: ./scripts/build-android.sh
-      - name: Verify APK signature
+      - name: Verify APK signature and version
         run: |
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose build/release/BOOX-Send-android.apk
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          apk=build/release/BOOX-Send-android.apk
+          "$tools/apksigner" verify --verbose "$apk"
+          "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/badging.txt"
+          grep -F "package: name='com.aliumutaltas.booxsend'" "$RUNNER_TEMP/badging.txt" | grep -F "versionName='$(cat VERSION)'"
       - uses: actions/upload-artifact@v7
         with:
           name: release-android
           path: build/release/BOOX-Send-android.apk
 
   release:
+    # A manual run on a branch only builds artifacts for testing before tagging.
     needs: [macos, android]
     if: >-
-      !cancelled() && needs.macos.result == 'success' &&
+      !cancelled() && github.ref_type == 'tag' && needs.macos.result == 'success' &&
       (needs.android.result == 'success' ||
        (contains(github.ref_name, '-beta.') && needs.android.result == 'skipped'))
     runs-on: ubuntu-latest

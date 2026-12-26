@@ -70,6 +70,14 @@ archive name unchanged for existing clients. See [Marketplace notes](ATOLL_MARKE
 
 ## GitHub release
 
+For a stable candidate, run **CI** and **Draft release** manually on the
+release branch. A branch run produces the two Mac ZIPs and the signed APK
+as workflow artifacts. It leaves the current stable tag untouched. Complete
+the [release checklist](HARDWARE_TEST.md#stable-release-checklist) before
+publishing. If a draft already contains the verified files, merge the tested
+commit into main and publish that draft against the same commit. Use the
+tag workflow below for a new release without a prepared draft.
+
 1. Run `make check` and the hardware acceptance test.
 2. Push the repository and create a `v<version>` tag.
 3. The release workflow builds both universal Mac ZIPs and the stable-key Android

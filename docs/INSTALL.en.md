@@ -1,10 +1,11 @@
 # Installation and troubleshooting
 
-## [Mac 1.2 beta](https://github.com/Toricicim/Boox-Send/releases/tag/v1.2.0-beta.1)
+## Choose a package
 
-Choose the ZIP ending in **macOS-universal.zip** for both Quick Actions and Share. The beta
-is a manual Mac installation. It works with the stable 1.1.0 Android app.
-Atoll is optional and off by default.
+Choose the ZIP ending in **macOS-universal.zip** for both Quick Actions and Share.
+Atoll is optional and off by default. Existing users can use **Check for Updates**
+on either device. Mac 1.2 works with Android 1.1.0 and 1.2.0. Keep your pairing,
+setup code and folder. Finish active transfers before updating.
 
 ### App-only installation for Atoll
 

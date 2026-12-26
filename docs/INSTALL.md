@@ -1,11 +1,13 @@
 # Kurulum ve sorun giderme
 
-## [Mac 1.2 beta](https://github.com/Toricicim/Boox-Send/releases/tag/v1.2.0-beta.1)
+## Paket seçimi
 
 Hızlı İşlemler ve Paylaş menülerini birlikte kullanmak için **macOS-universal.zip**
-ile biten paketi seçin. Beta Mac’e elle kurulur. Atoll isteğe bağlıdır ve
-başlangıçta kapalıdır. İlk kurulumda tablet için [kararlı sürümdeki APK’yı](https://github.com/Toricicim/Boox-Send/releases/latest)
-kullanın.
+ile biten paketi seçin. Atoll isteğe bağlıdır ve başlangıçta kapalıdır.
+İlk kurulumda tablet için [kararlı sürümdeki APK’yı](https://github.com/Toricicim/Boox-Send/releases/latest)
+kullanın. Mevcut kullanıcılar aktarım bittikten sonra her iki cihazda da
+**Check for Updates** ile güncelleyebilir. Mac 1.2, Android 1.1.0 ve 1.2.0
+ile uyumludur. Eşleştirmeyi, kayıt klasörünü ve kurulum kodunu koruyun.
 
 ### Atoll ile kurulum
 

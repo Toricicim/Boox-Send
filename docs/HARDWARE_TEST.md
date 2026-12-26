@@ -1,5 +1,31 @@
 # BOOX Go 10.3 hardware acceptance test
 
+## Stable release checklist
+
+Record the commit and SHA-256 digests of all three packages. Repeat the
+affected checks if a package changes. Use disposable files for transfers.
+
+- [ ] Run CI, the Mac updater and rollback tests, and the Android unit tests.
+- [ ] Verify that both ZIPs contain the same universal Mac app and Share
+  extension. Check the installer and Finder workflow in the full ZIP.
+- [ ] Verify the new APK against the previous stable APK. Check its package
+  name, signing certificate, increasing version code and matching version name.
+- [ ] On a Mac without Atoll, install the universal package. Send a file via
+  Quick Actions and two more via Share. Check that each action shows the
+  window and each file arrives once with its original contents.
+- [ ] Upgrade an existing Mac and BOOX in place. Keep the previous device,
+  code, destination and queued jobs. Confirm that a Mac running the new build
+  can also send to the previous stable receiver.
+- [ ] Enable Atoll progress. Check Finder Share and the Shelf via System Share
+  Menu. Confirm that Share uses the notch and Quick Actions still open the
+  window. Close Atoll during a transfer and check BOOX → Show Transfer.
+- [ ] Test a retry after a Bluetooth interruption and verify the received
+  bytes. See the hardware scenarios below for wake-up and power checks.
+- [ ] After publishing, check that both apps offer the intended version from
+  the previous stable release and that the new version reports up to date.
+
+## Device scenarios
+
 Run these checks before treating background delivery as reliable. BOOX firmware
 power management is outside the Android compatibility contract and cannot be
 validated in an emulator.

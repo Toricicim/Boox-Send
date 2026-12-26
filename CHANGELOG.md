@@ -3,6 +3,18 @@
 All notable changes are documented here. This project follows Semantic
 Versioning where practical.
 
+## 1.2.0
+
+- Send 1–50 local files through Finder → Share → BOOX Send. The existing
+  Quick Action keeps its progress window.
+- Optionally show Share progress in Atoll. Use System Share Menu in Atoll
+  3.1.0, or use Finder if the Shelf does not respond.
+- Choose the universal Mac package for both Finder actions. The app-only
+  package includes Share and leaves installed Quick Actions intact.
+- Upgrade from Mac 1.1.0 or 1.2.0 beta 1 in place. The Android 1.2.0 package
+  increments the receiver version for in-app updates. The Bluetooth protocol
+  is unchanged and Mac 1.2.0 also works with the 1.1.0 receiver.
+
 ## 1.2.0-beta.1 - 2026-12-21
 
 This macOS beta works with the stable 1.1.0 BOOX receiver. Existing users can

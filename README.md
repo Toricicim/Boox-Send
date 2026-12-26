@@ -17,7 +17,7 @@ Bluetooth, without a cloud service, internet connection, or cable.
 
 ## Features
 
-- **[Mac 1.2 beta](https://github.com/Toricicim/Boox-Send/releases/tag/v1.2.0-beta.1)** adds Finder → Share → BOOX Send and [optional progress in Atoll](docs/ATOLL.md).
+- Send files with **Finder → Share → BOOX Send** and optionally [show progress in Atoll](docs/ATOLL.md).
 - A Finder Quick Action for one or more selected files.
 - Bluetooth RFCOMM transfer directly between paired devices; no server or
   account.
@@ -127,7 +127,7 @@ for source installation or Bluetooth transfers.
 ## Installation and first-time setup
 
 The [stable release](https://github.com/Toricicim/Boox-Send/releases/latest)
-includes both apps. To try the Mac beta, choose the **universal** ZIP for
+includes both apps. Choose the **universal** ZIP for
 Quick Actions and Share. The app-only installation skips the Finder
 workflow. Both packages support Atoll. If already paired, keep your existing
 receiver and setup code.
