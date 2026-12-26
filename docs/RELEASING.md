@@ -70,9 +70,10 @@ archive name unchanged for existing clients. See [Marketplace notes](ATOLL_MARKE
 
 ## GitHub release
 
-For a stable candidate, run **CI** and **Draft release** manually on the
-release branch. A branch run produces the two Mac ZIPs and the signed APK
-as workflow artifacts. It leaves the current stable tag untouched. Complete
+For a stable candidate, run **CI** and **Draft release** manually on a
+`release/X.Y.Z` branch matching `VERSION`. This stages the two Mac ZIPs
+and signed APK in an unpublished draft targeting the tested commit.
+It leaves the current stable tag untouched. Complete
 the [release checklist](HARDWARE_TEST.md#stable-release-checklist) before
 publishing. If a draft already contains the verified files, merge the tested
 commit into main and publish that draft against the same commit. Use the
